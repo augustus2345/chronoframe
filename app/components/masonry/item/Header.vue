@@ -10,6 +10,7 @@ defineProps<{
     } | null
   }
   dateRangeText: string
+  fullPageBackground?: boolean
 }>()
 
 const router = useRouter()
@@ -52,13 +53,23 @@ const isRepoLinkHovering = ref(false)
 <template>
   <div class="w-full relative overflow-hidden">
     <div
-      class="absolute inset-0 -z-10 blur-3xl scale-110 bg-cover bg-center opacity-35"
+      :class="
+        fullPageBackground
+          ? 'fixed inset-0 z-0'
+          : 'absolute inset-0 -z-10'
+      "
+      class="blur-3xl scale-110 bg-cover bg-center opacity-35"
       :style="{
         backgroundImage: `url(${getSetting('app:avatarUrl') || '/web-app-manifest-192x192.png'})`,
       }"
     ></div>
     <div
-      class="absolute inset-0 -z-10 bg-white/50 dark:bg-neutral-900/50"
+      :class="
+        fullPageBackground
+          ? 'fixed inset-0 z-0'
+          : 'absolute inset-0 -z-10'
+      "
+      class="bg-white/50 dark:bg-neutral-900/50"
     ></div>
     <div class="flex flex-col items-center py-6 pb-0 gap-2">
       <AuthState>

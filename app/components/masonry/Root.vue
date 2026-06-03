@@ -405,6 +405,7 @@ watch(currentPhotoIndex, (newIndex) => {
         <MasonryItemHeader
           :stats="photoStats"
           :date-range-text
+          full-page-background
         />
       </div>
     </div>
