@@ -5,6 +5,7 @@ import { motion, useDomRef } from 'motion-v'
 interface Props {
   photo: Photo
   index: number
+  hideImageOnDesktop?: boolean
 }
 
 const props = defineProps<Props>()
@@ -58,6 +59,9 @@ const aspectRatio = computed(() => {
 
 // Show info overlay only when not playing video or video has finished
 const shouldShowInfoOverlay = computed(() => {
+  // Hide info overlay entirely when image is hidden on desktop
+  if (props.hideImageOnDesktop && !isMobile.value) return false
+
   if (!props.photo.isLivePhoto) return true
 
   // On mobile, don't show overlay when touching or playing video
@@ -71,6 +75,13 @@ const shouldShowInfoOverlay = computed(() => {
   if (isVideoPlaying.value) return false
   return isVideoLoaded.value
 })
+
+// Whether to render the actual thumbnail image (vs. placeholder)
+const shouldShowImage = computed(() => !props.hideImageOnDesktop)
+// Whether to render the LivePhoto indicator badge
+const shouldShowLivePhotoIndicator = computed(
+  () => props.photo.isLivePhoto && shouldShowImage.value,
+)
 
 // Methods
 const handleImageLoad = () => {
@@ -86,6 +97,8 @@ const handleImageError = () => {
 const handleMouseEnter = async () => {
   // Skip mouse events on mobile devices
   if (isMobile.value) return
+  // Skip when image is hidden on desktop (placeholder mode)
+  if (props.hideImageOnDesktop) return
 
   isHovering.value = true
 
@@ -103,6 +116,8 @@ const handleMouseEnter = async () => {
 const handleMouseLeave = () => {
   // Skip mouse events on mobile devices
   if (isMobile.value) return
+  // Skip when image is hidden on desktop (placeholder mode)
+  if (props.hideImageOnDesktop) return
 
   isHovering.value = false
   if (videoRef.value && !videoRef.value.paused) {
@@ -197,7 +212,13 @@ const handleVideoEnded = () => {
 
 // Mobile touch handlers for LivePhoto
 const handleTouchStart = (event: TouchEvent) => {
-  if (!isMobile.value || !props.photo.isLivePhoto || !videoBlobUrl.value) return
+  if (
+    !isMobile.value ||
+    props.hideImageOnDesktop ||
+    !props.photo.isLivePhoto ||
+    !videoBlobUrl.value
+  )
+    return
 
   touchCount.value = event.touches.length
 
@@ -284,6 +305,9 @@ const cancelLivePhotoTouch = () => {
 
 // Handle click events - prevent opening viewer when video is playing
 const handleClick = (event: Event) => {
+  // On desktop, when image is hidden, do not open the viewer
+  if (props.hideImageOnDesktop && !isMobile.value) return
+
   // On mobile, if video is playing or user is touching, don't open the viewer
   if (isMobile.value && (isVideoPlaying.value || isTouching.value)) {
     event.preventDefault()
@@ -402,6 +426,13 @@ onMounted(() => {
     }
   })
 
+  // When image is hidden on desktop, skip all network/preload work and
+  // skip the visibility observer that drives LivePhoto processing.
+  if (props.hideImageOnDesktop) {
+    isLoading.value = false
+    return
+  }
+
   // Preload thumbnail image
   if (props.photo.thumbnailUrl) {
     const img = new Image()
@@ -480,7 +511,8 @@ onUnmounted(() => {
 <template>
   <div
     ref="photoRef"
-    class="w-full transition-all duration-300 cursor-pointer select-none"
+    class="w-full transition-all duration-300 select-none"
+    :class="hideImageOnDesktop && !isMobile ? 'cursor-default' : 'cursor-pointer'"
     :style="{
       transform: 'translateZ(0)',
     }"
@@ -500,6 +532,7 @@ onUnmounted(() => {
         :style="{ aspectRatio }"
       >
         <ThumbImage
+          v-if="shouldShowImage"
           :src="photo.thumbnailUrl || ''"
           :alt="photo.title || 'Photo thumbnail'"
           :thumbhash="photo.thumbnailHash || ''"
@@ -510,7 +543,7 @@ onUnmounted(() => {
 
         <!-- LivePhoto video with enhanced motion transition -->
         <motion.video
-          v-if="photo.isLivePhoto && videoBlobUrl"
+          v-if="shouldShowImage && photo.isLivePhoto && videoBlobUrl"
           ref="videoRef"
           :src="videoBlobUrl"
           class="absolute inset-0 w-full h-full object-cover"
@@ -548,12 +581,13 @@ onUnmounted(() => {
 
       <!-- Overlay -->
       <div
+        v-if="shouldShowImage"
         class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"
       />
 
       <!-- Live Photo indicator -->
       <PhotoLivePhotoIndicator
-        v-if="photo.isLivePhoto"
+        v-if="shouldShowLivePhotoIndicator"
         class="absolute top-2 left-2"
         :photo="photo"
         :is-video-playing="isVideoPlaying"

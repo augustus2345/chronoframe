@@ -3,10 +3,12 @@ import { motion } from 'motion-v'
 interface Props {
   photos: Photo[]
   columns?: number | 'auto'
+  hideImageOnDesktop?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   columns: 'auto',
+  hideImageOnDesktop: false,
 })
 
 const dayjs = useDayjs()
@@ -439,6 +441,7 @@ watch(currentPhotoIndex, (newIndex) => {
               :index="item.originalIndex"
               :has-animated
               :first-screen-items="FIRST_SCREEN_ITEMS_COUNT"
+              :hide-image-on-desktop="hideImageOnDesktop"
               @visibility-change="handleVisibilityChange"
               @open-viewer="handleOpenViewer($event)"
             />

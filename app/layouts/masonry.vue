@@ -4,6 +4,8 @@ useHead({
 })
 
 const { photos } = usePhotos()
+const isMobile = useMediaQuery('(max-width: 768px)')
+const hideImageOnDesktop = computed(() => !isMobile.value)
 </script>
 
 <template>
@@ -13,6 +15,7 @@ const { photos } = usePhotos()
         <MasonryRoot
           :photos="photos"
           columns="auto"
+          :hide-image-on-desktop="hideImageOnDesktop"
         />
         <template #fallback>
           <div
