@@ -396,7 +396,22 @@ watch(currentPhotoIndex, (newIndex) => {
       </UTooltip>
     </motion.div>
 
+    <!-- 桌面端空态：Header 居中偏上，不渲染任何照片 -->
     <div
+      v-if="hideImageOnDesktop"
+      class="flex h-svh w-full items-start justify-center pt-[35vh]"
+    >
+      <div class="w-full max-w-md px-4">
+        <MasonryItemHeader
+          :stats="photoStats"
+          :date-range-text
+        />
+      </div>
+    </div>
+
+    <!-- 原 masonry 网格（移动端或未开启 hideImageOnDesktop 时） -->
+    <div
+      v-else
       class="lg:px-0 lg:pb-0"
       :class="isMobile ? 'px-1 pb-1' : 'p-1'"
     >
