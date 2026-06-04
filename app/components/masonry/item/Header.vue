@@ -114,7 +114,7 @@ const handleOpenLogin = () => {
                 color="neutral"
                 class="bg-transparent rounded-full cursor-pointer"
                 icon="tabler:map-pin-2"
-                size="sm"
+                size="xl"
                 to="/globe"
               />
             </UTooltip>
@@ -124,7 +124,7 @@ const handleOpenLogin = () => {
                 color="neutral"
                 class="bg-transparent rounded-full cursor-pointer"
                 icon="tabler:photo"
-                size="sm"
+                size="xl"
                 to="/albums"
               />
             </UTooltip>
@@ -134,7 +134,7 @@ const handleOpenLogin = () => {
                 color="neutral"
                 class="bg-transparent rounded-full cursor-pointer"
                 :icon="isDark ? 'tabler:sun' : 'tabler:moon'"
-                size="sm"
+                size="xl"
                 @click="isDark = !isDark"
               />
             </UTooltip>
