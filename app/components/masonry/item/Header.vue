@@ -30,23 +30,6 @@ const handleOpenLogin = () => {
   router.push('/signin')
 }
 
-const { hasActiveFilters, selectedCounts } = usePhotoFilters()
-
-const {
-  currentSortLabel,
-  currentSortIcon,
-  currentSortOption,
-  availableSorts,
-  setSortOption,
-} = usePhotoSort()
-
-const totalSelectedFilters = computed(() => {
-  return Object.values(selectedCounts.value).reduce(
-    (total, count) => total + count,
-    0,
-  )
-})
-
 const isRepoLinkHovering = ref(false)
 </script>
 
@@ -149,78 +132,6 @@ const isRepoLinkHovering = ref(false)
                 to="/albums"
               />
             </UTooltip>
-            <UPopover>
-              <UTooltip :text="$t('ui.action.filter.tooltip')">
-                <UChip
-                  inset
-                  size="sm"
-                  color="info"
-                  :show="totalSelectedFilters > 0"
-                >
-                  <UButton
-                    variant="soft"
-                    :color="hasActiveFilters ? 'info' : 'neutral'"
-                    class="bg-transparent rounded-full cursor-pointer relative"
-                    icon="tabler:filter"
-                    size="sm"
-                  />
-                </UChip>
-              </UTooltip>
-
-              <template #content>
-                <UCard variant="glassmorphism">
-                  <OverlayFilterPanel />
-                </UCard>
-              </template>
-            </UPopover>
-            <UPopover>
-              <UTooltip :text="$t('ui.action.sort.tooltip')">
-                <UButton
-                  variant="soft"
-                  :color="
-                    currentSortOption?.key === 'dateTaken-desc'
-                      ? 'neutral'
-                      : 'info'
-                  "
-                  class="bg-transparent rounded-full cursor-pointer"
-                  :icon="currentSortIcon"
-                  size="sm"
-                />
-              </UTooltip>
-
-              <template #content>
-                <UCard
-                  variant="glassmorphism"
-                  class="w-3xs"
-                >
-                  <template #header>
-                    <h3 class="font-bold text-sm p-1">
-                      {{ $t('ui.action.sort.title') }}
-                    </h3>
-                  </template>
-
-                  <div class="space-y-1">
-                    <UButton
-                      v-for="sort in availableSorts"
-                      :key="sort.key"
-                      :variant="
-                        currentSortLabel === sort.labelI18n ? 'soft' : 'ghost'
-                      "
-                      :color="
-                        currentSortLabel === sort.labelI18n ? 'info' : 'neutral'
-                      "
-                      :icon="sort.icon"
-                      size="sm"
-                      block
-                      class="justify-start"
-                      @click="setSortOption(sort.key)"
-                    >
-                      {{ $t(sort.labelI18n) }}
-                    </UButton>
-                  </div>
-                </UCard>
-              </template>
-            </UPopover>
             <UTooltip :text="$t('ui.action.theme.tooltip')">
               <UButton
                 variant="soft"
