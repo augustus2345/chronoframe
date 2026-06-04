@@ -7,11 +7,11 @@ const props = withDefaults(
     index: number
     hasAnimated: boolean
     firstScreenItems?: number
-    hideImageOnDesktop?: boolean
+    hideImages?: boolean
   }>(),
   {
     firstScreenItems: 30,
-    hideImageOnDesktop: false,
+    hideImages: false,
   },
 )
 
@@ -74,7 +74,7 @@ const itemVariants = {
     <MasonryItemPhoto
       :photo="photo"
       :index="index"
-      :hide-image-on-desktop="hideImageOnDesktop"
+      :hide-images="hideImages"
       @visibility-change="emit('visibility-change', $event)"
       @open-viewer="emit('openViewer', $event)"
     />

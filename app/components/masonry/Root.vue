@@ -3,12 +3,12 @@ import { motion } from 'motion-v'
 interface Props {
   photos: Photo[]
   columns?: number | 'auto'
-  hideImageOnDesktop?: boolean
+  hideImages?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   columns: 'auto',
-  hideImageOnDesktop: false,
+  hideImages: false,
 })
 
 const dayjs = useDayjs()
@@ -396,10 +396,10 @@ watch(currentPhotoIndex, (newIndex) => {
       </UTooltip>
     </motion.div>
 
-    <!-- 桌面端空态：Header 居中偏上，不渲染任何照片 -->
+    <!-- 首页空态：Header 居中偏上，不渲染任何照片 -->
     <div
-      v-if="hideImageOnDesktop"
-      class="flex h-svh w-full items-start justify-center pt-[35vh]"
+      v-if="hideImages"
+      class="flex h-svh w-full items-start justify-center pt-[20vh] md:pt-[35vh]"
     >
       <div class="w-full max-w-md px-4">
         <MasonryItemHeader
@@ -410,7 +410,7 @@ watch(currentPhotoIndex, (newIndex) => {
       </div>
     </div>
 
-    <!-- 原 masonry 网格（移动端或未开启 hideImageOnDesktop 时） -->
+    <!-- 原 masonry 网格（未开启 hideImages 时） -->
     <div
       v-else
       class="lg:px-0 lg:pb-0"
@@ -457,7 +457,7 @@ watch(currentPhotoIndex, (newIndex) => {
               :index="item.originalIndex"
               :has-animated
               :first-screen-items="FIRST_SCREEN_ITEMS_COUNT"
-              :hide-image-on-desktop="hideImageOnDesktop"
+              :hide-images="hideImages"
               @visibility-change="handleVisibilityChange"
               @open-viewer="handleOpenViewer($event)"
             />

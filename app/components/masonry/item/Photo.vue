@@ -5,7 +5,7 @@ import { motion, useDomRef } from 'motion-v'
 interface Props {
   photo: Photo
   index: number
-  hideImageOnDesktop?: boolean
+  hideImages?: boolean
 }
 
 const props = defineProps<Props>()
@@ -60,7 +60,7 @@ const aspectRatio = computed(() => {
 // Show info overlay only when not playing video or video has finished
 const shouldShowInfoOverlay = computed(() => {
   // Hide info overlay entirely when image is hidden on desktop
-  if (props.hideImageOnDesktop && !isMobile.value) return false
+  if (props.hideImages && !isMobile.value) return false
 
   if (!props.photo.isLivePhoto) return true
 
@@ -77,7 +77,7 @@ const shouldShowInfoOverlay = computed(() => {
 })
 
 // Whether to render the actual thumbnail image (vs. placeholder)
-const shouldShowImage = computed(() => !props.hideImageOnDesktop)
+const shouldShowImage = computed(() => !props.hideImages)
 // Whether to render the LivePhoto indicator badge
 const shouldShowLivePhotoIndicator = computed(
   () => props.photo.isLivePhoto && shouldShowImage.value,
@@ -98,7 +98,7 @@ const handleMouseEnter = async () => {
   // Skip mouse events on mobile devices
   if (isMobile.value) return
   // Skip when image is hidden on desktop (placeholder mode)
-  if (props.hideImageOnDesktop) return
+  if (props.hideImages) return
 
   isHovering.value = true
 
@@ -117,7 +117,7 @@ const handleMouseLeave = () => {
   // Skip mouse events on mobile devices
   if (isMobile.value) return
   // Skip when image is hidden on desktop (placeholder mode)
-  if (props.hideImageOnDesktop) return
+  if (props.hideImages) return
 
   isHovering.value = false
   if (videoRef.value && !videoRef.value.paused) {
@@ -214,7 +214,7 @@ const handleVideoEnded = () => {
 const handleTouchStart = (event: TouchEvent) => {
   if (
     !isMobile.value ||
-    props.hideImageOnDesktop ||
+    props.hideImages ||
     !props.photo.isLivePhoto ||
     !videoBlobUrl.value
   )
@@ -306,7 +306,7 @@ const cancelLivePhotoTouch = () => {
 // Handle click events - prevent opening viewer when video is playing
 const handleClick = (event: Event) => {
   // On desktop, when image is hidden, do not open the viewer
-  if (props.hideImageOnDesktop && !isMobile.value) return
+  if (props.hideImages && !isMobile.value) return
 
   // On mobile, if video is playing or user is touching, don't open the viewer
   if (isMobile.value && (isVideoPlaying.value || isTouching.value)) {
@@ -428,7 +428,7 @@ onMounted(() => {
 
   // When image is hidden on desktop, skip all network/preload work and
   // skip the visibility observer that drives LivePhoto processing.
-  if (props.hideImageOnDesktop) {
+  if (props.hideImages) {
     isLoading.value = false
     return
   }
@@ -512,7 +512,7 @@ onUnmounted(() => {
   <div
     ref="photoRef"
     class="w-full transition-all duration-300 select-none"
-    :class="hideImageOnDesktop && !isMobile ? 'cursor-default' : 'cursor-pointer'"
+    :class="hideImages && !isMobile ? 'cursor-default' : 'cursor-pointer'"
     :style="{
       transform: 'translateZ(0)',
     }"
