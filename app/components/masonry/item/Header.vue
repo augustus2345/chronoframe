@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-import { motion, AnimatePresence } from 'motion-v'
-
 defineProps<{
   stats?: {
     total: number
@@ -29,8 +27,6 @@ const isDark = computed({
 const handleOpenLogin = () => {
   router.push('/signin')
 }
-
-const isRepoLinkHovering = ref(false)
 </script>
 
 <template>
@@ -170,49 +166,6 @@ const isRepoLinkHovering = ref(false)
           </div>
         </template>
       </AuthState>
-      <div
-        class="w-full px-2 pb-1 pt-1.5 bg-neutral-200/50 dark:bg-neutral-900/50 flex justify-between items-center gap-2"
-      >
-        <div
-          v-if="getSetting('app:author') || getSetting('app:title')"
-          class="text-xs text-neutral-500/80 dark:text-neutral-500 font-medium truncate"
-        >
-          © {{ $dayjs().format('YYYY') }}
-          {{ getSetting('app:author') || getSetting('app:title') }}
-        </div>
-        <div
-          class="text-xs text-neutral-500/60 dark:text-neutral-500/80 font-medium inline-flex justify-center items-center gap-0.5"
-        >
-          <a
-            ref="projectLink"
-            href="https://github.com/HoshinoSuzumi/chronoframe"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:underline inline-flex items-center gap-0.5 group"
-            @mouseenter="isRepoLinkHovering = true"
-            @mouseleave="isRepoLinkHovering = false"
-          >
-            <Icon
-              name="mdi:github"
-              class="inline-block text-sm -mt-px"
-              mode="svg"
-            />
-            ChronoFrame
-            <AnimatePresence>
-              <motion.span
-                v-if="isRepoLinkHovering"
-                :initial="{ width: 0, opacity: 0 }"
-                :animate="{ width: 'auto', opacity: 1 }"
-                :exit="{ width: 0, opacity: 0 }"
-                :transition="{ duration: 0.3, ease: 'easeInOut' }"
-                style="overflow: hidden; white-space: nowrap"
-              >
-                ({{ $config.public.VERSION }})
-              </motion.span>
-            </AnimatePresence>
-          </a>
-        </div>
-      </div>
     </div>
   </div>
 </template>
