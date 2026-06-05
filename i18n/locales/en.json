@@ -51,6 +51,9 @@
       "globe": {
         "tooltip": "Globe"
       },
+      "photos": {
+        "tooltip": "Photo Grid"
+      },
       "home": {
         "tooltip": "Back to Home"
       },

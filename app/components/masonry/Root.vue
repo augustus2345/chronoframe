@@ -4,11 +4,15 @@ interface Props {
   photos: Photo[]
   columns?: number | 'auto'
   hideImages?: boolean
+  hideHeader?: boolean
+  returnRoute?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   columns: 'auto',
   hideImages: false,
+  hideHeader: false,
+  returnRoute: undefined,
 })
 
 const dayjs = useDayjs()
@@ -101,6 +105,9 @@ useResizeObserver(masonryWrapper, () => {
 })
 
 const headerOffset = computed(() => {
+  if (props.hideHeader) {
+    return 0
+  }
   if (isMobile.value) {
     return 0
   }
@@ -328,6 +335,10 @@ onUnmounted(() => {
 })
 
 const handleOpenViewer = (index: number) => {
+  if (props.returnRoute) {
+    const { openViewer } = useViewerState()
+    openViewer(index, props.returnRoute)
+  }
   router.push(`/${displayPhotos.value[index]?.id}`)
 }
 
@@ -423,6 +434,7 @@ watch(currentPhotoIndex, (newIndex) => {
         :style="{ '--masonry-header-offset': `${headerOffset}px` }"
       >
         <div
+          v-if="!hideHeader"
           ref="headerRef"
           class="masonry-header-wrapper"
           :class="{ 'masonry-header-desktop': !isMobile }"

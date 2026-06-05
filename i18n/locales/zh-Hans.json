@@ -55,6 +55,9 @@
       "globe": {
         "tooltip": "地球仪"
       },
+      "photos": {
+        "tooltip": "照片墙"
+      },
       "home": {
         "tooltip": "返回首页"
       },

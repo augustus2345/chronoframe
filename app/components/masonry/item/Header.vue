@@ -128,6 +128,16 @@ const handleOpenLogin = () => {
                 to="/albums"
               />
             </UTooltip>
+            <UTooltip :text="$t('ui.action.photos.tooltip')">
+              <UButton
+                variant="soft"
+                color="neutral"
+                class="bg-transparent rounded-full cursor-pointer"
+                icon="tabler:layout-grid"
+                size="xl"
+                to="/photos"
+              />
+            </UTooltip>
             <UTooltip :text="$t('ui.action.theme.tooltip')">
               <UButton
                 variant="soft"
